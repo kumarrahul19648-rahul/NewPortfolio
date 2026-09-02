@@ -1,0 +1,114 @@
+{
+  "inquiries": [
+    {
+      "id": "inq_1788356440008_trbye",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T13:40:40.008Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788356171726_vz1ck",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T13:36:11.726Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788356037055_so0zk",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T13:33:57.055Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788355686254_78q50",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T13:28:06.254Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788355498563_tlwbl",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T13:24:58.563Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788345485748_lf5y9",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T10:38:05.748Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788344836796_x8ykl",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T10:27:16.796Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788344619317_bhlu7",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T10:23:39.317Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788344462768_erfyp",
+      "name": "Preview Tester",
+      "email": "tester@example.com",
+      "subject": "General Inquiry",
+      "message": "Testing preview repair",
+      "createdAt": "2026-09-02T10:21:02.768Z",
+      "ip": "::1",
+      "status": "unread"
+    },
+    {
+      "id": "inq_1788344180368_ufeut",
+      "name": "Acme Ventures Recruiter",
+      "email": "recruiter@acmeventures.com",
+      "subject": "Full-Stack Developer Opportunity",
+      "message": "Hello Rahul, we are impressed by your portfolio and would like to invite you for an interview!",
+      "createdAt": "2026-09-02T10:16:20.368Z",
+      "ip": "::1",
+      "status": "unread"
+    }
+  ],
+  "reactions": {
+    "claps": 24,
+    "fire": 43,
+    "heart": 18,
+    "rocket": 35
+  },
+  "analytics": {
+    "totalVisits": 167,
+    "lastActive": "2026-09-02T13:44:10.558Z"
+  }
+}
