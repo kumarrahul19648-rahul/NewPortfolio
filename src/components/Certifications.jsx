@@ -80,7 +80,7 @@ export default function Certifications({ soundEnabled }) {
                   onMouseLeave={(e) => e.currentTarget.style.opacity = '0'}
                 >
                   <span className="btn btn-primary btn-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="11" cy="11" r="8"></circle>
                       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                       <line x1="11" y1="8" x2="11" y2="14"></line>
@@ -139,7 +139,7 @@ export default function Certifications({ soundEnabled }) {
                       color: idx === 0 ? 'var(--color-primary)' : 'var(--color-secondary)'
                     }}
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </div>
@@ -160,7 +160,7 @@ export default function Certifications({ soundEnabled }) {
                       title="Download Certificate PDF"
                     >
                       <span>PDF</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="7 10 12 15 17 10"></polyline>
                         <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -177,7 +177,7 @@ export default function Certifications({ soundEnabled }) {
                       onClick={() => playSound.click(soundEnabled)}
                     >
                       <span>Verify</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
                       </svg>
@@ -192,7 +192,7 @@ export default function Certifications({ soundEnabled }) {
 
       </div>
 
-      {/* Fullscreen Certificate Lightbox Modal */}
+      {/* Full Certificate Lightbox Modal */}
       {activeCertModal && (
         <div
           className="modal-backdrop is-open"
@@ -205,38 +205,35 @@ export default function Certifications({ soundEnabled }) {
             }
           }}
         >
-          <div className="modal-container" style={{ maxWidth: '960px', padding: 'var(--space-6)' }}>
+          <div className="modal-container" style={{ maxWidth: '780px' }}>
             <button
               className="modal-close-btn"
               onClick={() => {
                 playSound.click(soundEnabled);
                 setActiveCertModal(null);
               }}
-              aria-label="Close dialog"
+              aria-label="Close certificate preview"
             >
               ✕
             </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-4)', paddingRight: 'var(--space-12)' }}>
-              <div>
-                <span className="section-tag" style={{ marginBottom: '0.25rem' }}>{activeCertModal.issuer} Certificate</span>
-                <h3 style={{ fontSize: 'var(--text-xl)', color: 'var(--text-heading)' }}>{activeCertModal.title}</h3>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--text-dim)' }}>
-                  Awarded to: <strong style={{ color: 'var(--text-main)' }}>{activeCertModal.recipient}</strong> • {activeCertModal.date}
-                </p>
-              </div>
-            </div>
-
-            <div style={{ width: '100%', borderRadius: 'var(--radius-lg)', overflow: 'hidden', background: '#000000', border: '1px solid var(--border-subtle)', marginBottom: 'var(--space-4)' }}>
+            <div style={{ padding: 'var(--space-4)', background: '#030408' }}>
               <img
                 src={activeCertModal.image}
-                alt={`${activeCertModal.title} Full View`}
-                style={{ width: '100%', height: 'auto', display: 'block' }}
+                alt={activeCertModal.title}
+                style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius-md)' }}
               />
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-2xs)', color: 'var(--text-dim)' }}>
+            <div style={{ padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+              <div>
+                <span className="section-tag" style={{ marginBottom: 'var(--space-2)' }}>{activeCertModal.issuer}</span>
+                <h3 style={{ fontSize: 'var(--text-xl)', marginTop: 'var(--space-1)' }}>{activeCertModal.title}</h3>
+                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', marginTop: 'var(--space-2)' }}>{activeCertModal.description}</p>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-3)', fontSize: 'var(--text-xs)', color: 'var(--text-dim)', borderTop: '1px solid var(--border-subtle)', paddingTop: 'var(--space-4)' }}>
+                <span>Recipient: <strong style={{ color: 'var(--text-heading)' }}>{activeCertModal.recipient}</strong></span>
                 {activeCertModal.certId && (
                   <span>Certificate ID: <code style={{ color: 'var(--color-primary)' }}>{activeCertModal.certId}</code></span>
                 )}
@@ -251,7 +248,7 @@ export default function Certifications({ soundEnabled }) {
                     className="btn btn-primary btn-sm"
                   >
                     <span>Download PDF</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                       <polyline points="7 10 12 15 17 10"></polyline>
                       <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -266,7 +263,7 @@ export default function Certifications({ soundEnabled }) {
                     className="btn btn-secondary btn-sm"
                   >
                     <span>Verify Online</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="7" y1="17" x2="17" y2="7"></line>
                       <polyline points="7 7 17 7 17 17"></polyline>
                     </svg>
@@ -274,7 +271,6 @@ export default function Certifications({ soundEnabled }) {
                 )}
               </div>
             </div>
-
           </div>
         </div>
       )}

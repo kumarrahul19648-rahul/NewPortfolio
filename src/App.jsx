@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import AmbientCanvas from './components/AmbientCanvas';
 import Header from './components/Header';
@@ -6,6 +7,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
 import CaseStudyModal from './components/CaseStudyModal';
+import SearchModal from './components/SearchModal';
 import Education from './components/Education';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
@@ -18,6 +20,7 @@ export default function App() {
   const [theme, setTheme] = useState('dark');
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
@@ -33,6 +36,29 @@ export default function App() {
     // Record visit in database
     ApiService.recordVisit();
   }, []);
+
+  // Global Keyboard Shortcuts (Ctrl+K, Cmd+K, or / to trigger Search)
+  useEffect(() => {
+    const handleGlobalKeyDown = (e) => {
+      const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+      
+      // Ctrl+K or Cmd+K
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+        playSound.click(soundEnabled);
+      }
+      // Slash key when not inside an input
+      else if (e.key === '/' && !isInput) {
+        e.preventDefault();
+        setIsSearchOpen(true);
+        playSound.click(soundEnabled);
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, [soundEnabled]);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -64,16 +90,26 @@ export default function App() {
   }, []);
 
   const handleScrollToProjects = () => {
+    playSound.click(soundEnabled);
     const el = document.getElementById('projects');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleScrollToEducation = () => {
+    playSound.click(soundEnabled);
+    const el = document.getElementById('education');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
+      {/* Cinematic Entry Preloader */}
+      <Preloader soundEnabled={soundEnabled} />
+
       {/* Custom Physics Magnetic Cursor */}
       <CustomCursor />
 
-      {/* Ambient Canvas & Noise */}
+      {/* Ambient Canvas & Atmospheric Noise */}
       <AmbientCanvas />
 
       {/* Header */}
@@ -82,20 +118,23 @@ export default function App() {
         toggleTheme={toggleTheme}
         soundEnabled={soundEnabled}
         toggleSound={toggleSound}
+        onOpenSearch={() => setIsSearchOpen(true)}
       />
 
-      {/* Main Content Sections */}
+      {/* Main Continuous Flow Content */}
       <main id="main-content">
         <Hero
           soundEnabled={soundEnabled}
           onScrollToProjects={handleScrollToProjects}
+          onScrollToEducation={handleScrollToEducation}
         />
         <About />
+        <Education />
         <Projects
           soundEnabled={soundEnabled}
           onOpenCaseStudy={(project) => setActiveCaseStudy(project)}
+          onOpenSearch={() => setIsSearchOpen(true)}
         />
-        <Education />
         <Certifications />
         <Contact
           soundEnabled={soundEnabled}
@@ -111,6 +150,17 @@ export default function App() {
         project={activeCaseStudy}
         soundEnabled={soundEnabled}
         onClose={() => setActiveCaseStudy(null)}
+      />
+
+      {/* Spotlight Search & Command Palette Modal */}
+      <SearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+        soundEnabled={soundEnabled}
+        onOpenCaseStudy={(project) => setActiveCaseStudy(project)}
+        toggleTheme={toggleTheme}
+        toggleSound={toggleSound}
+        theme={theme}
       />
 
       {/* Toast System */}

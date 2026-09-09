@@ -4,12 +4,12 @@
   "description": "Cinematic Full-Stack React + Node.js + Database Portfolio for Rahul Kumar",
   "type": "module",
   "scripts": {
-    "dev:client": "vite",
+    "dev:client": "vite --open chrome",
     "dev:server": "node server/index.js",
-    "dev": "concurrently \"node server/index.js\" \"vite\"",
+    "dev": "concurrently \"node server/index.js\" \"vite --open chrome\"",
     "build": "vite build",
     "start": "node server/index.js",
-    "preview": "vite preview"
+    "preview": "vite preview --open chrome"
   },
   "dependencies": {
     "cors": "^2.8.5",

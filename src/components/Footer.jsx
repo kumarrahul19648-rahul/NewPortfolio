@@ -57,11 +57,15 @@ export default function Footer() {
             </div>
 
             <div className="footer-links">
-              {['about', 'projects', 'education', 'certifications', 'contact'].map((s) => (
-                <a key={s} href={`#${s}`} className="nav-link">
-                  {s.charAt(0).toUpperCase() + s.slice(1)}
-                </a>
-              ))}
+              <a href="/assets/rahul_kumar_portfolio.pdf" target="_blank" download="Rahul_Kumar_Portfolio.pdf" className="nav-link" style={{ color: 'var(--color-primary)' }}>
+                Portfolio (PDF) 📄
+              </a>
+              <a href="https://github.com/rahulkumar" target="_blank" rel="noopener noreferrer" className="nav-link">
+                GitHub
+              </a>
+              <a href="https://linkedin.com/in/rahulkumar" target="_blank" rel="noopener noreferrer" className="nav-link">
+                LinkedIn
+              </a>
             </div>
 
             <div className="footer-meta font-mono">
@@ -84,7 +88,7 @@ export default function Footer() {
         aria-label="Back to top of page"
         title="Back to top"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
       </button>

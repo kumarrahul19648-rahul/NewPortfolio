@@ -26,7 +26,9 @@ A modern, full-stack personal portfolio and developer platform built with **Reac
 ```
 
 ### 1. Frontend (React 18 + Vite)
-- **Modular Component System**: `Preloader`, `CustomCursor`, `AmbientCanvas`, `Header`, `Hero`, `About`, `Projects`, `CaseStudyModal`, `Education`, `Certifications`, `Contact`, `Footer`, `Toast`.
+- **Modular Component System**: `Preloader`, `CustomCursor`, `AmbientCanvas`, `Header`, `Hero`, `About`, `Projects`, `CaseStudyModal`, `SearchModal`, `Education`, `Certifications`, `Contact`, `Footer`, `Toast`.
+- **Spotlight Search & Command Palette**: Instant full-text search across projects, skills, education, certifications, and quick links (`Ctrl+K` / `⌘K` / `/`).
+- **In-Page Project Filter**: Live real-time keyword filtering in the projects section.
 - **Magnetic Custom Cursor**: Smooth physics lerp cursor morphing dynamically over projects and actions.
 - **Continuous Skills Marquee**: Dual-directional infinite marquee for core programming and tools.
 - **3D Card Tilt**: Mouse-following 3D perspective with specular glare on cards.
@@ -51,19 +53,20 @@ A modern, full-stack personal portfolio and developer platform built with **Reac
 
 ## 🚀 Quick Start & Running Locally
 
-### Development Mode (Concurrent React + Express)
-Runs the React Vite frontend on `http://localhost:5173` with proxying to the Express API on port `5000`:
+### Development Mode (Concurrent React + Express on Port 8080)
+Runs the React Vite frontend at `http://localhost:8080/` with automatic launch in Google Chrome and backend API proxying to Express on port `5000`:
 ```bash
 npm run dev
 ```
+Then visit: **`http://localhost:8080/`**
 
-### Production Mode (Single Port 5000)
-Builds the React client and serves both API + Frontend on port `5000`:
+### Production Mode
+Builds the React client and serves both API + Frontend on port `8080`:
 ```bash
 npm run build
 npm start
 ```
-Then visit: **`http://localhost:5000`**
+Then visit: **`http://localhost:8080/`**
 
 ---
 
